@@ -635,7 +635,7 @@
             font-size: 1rem;
         }
         
-        /* Enhanced Portfolio Section with Advanced Scroll Effects */
+        /* Enhanced Portfolio Section - แก้ไขให้ลอยเบาๆ ไม่สั่น */
         .portfolio {
             padding: 80px 0;
             background-color: #F0F4F8;
@@ -760,6 +760,32 @@
             opacity: 1;
         }
         
+        /* Floating animation for portfolio items - แก้ไขให้ลอยเบาๆ แบบนุ่มนวล */
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        /* เพิ่มแอนิเมชันลอยเบาๆ ให้กับ portfolio items */
+        .portfolio-item.visible {
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+        
+        /* ลดความเร็วและเพิ่มดีเลย์ให้แต่ละรายการลอยต่างกัน */
+        .portfolio-item:nth-child(1) { animation-delay: 0s; animation-duration: 8s; }
+        .portfolio-item:nth-child(2) { animation-delay: 1.5s; animation-duration: 9s; }
+        .portfolio-item:nth-child(3) { animation-delay: 3s; animation-duration: 8.5s; }
+        .portfolio-item:nth-child(4) { animation-delay: 4.5s; animation-duration: 9.2s; }
+        
+        /* ปิดแอนิเมชันลอยเมื่อโฮเวอร์ */
+        .portfolio-item:hover {
+            animation: none;
+        }
+        
         /* Contact Section */
         .contact {
             padding: 80px 0;
@@ -868,13 +894,7 @@
             transition: var(--transition);
             position: relative;
             overflow: hidden;
-            animation: float 6s ease-in-out infinite;
         }
-        
-        .social-link:nth-child(1) { animation-delay: 0s; }
-        .social-link:nth-child(2) { animation-delay: 1s; }
-        .social-link:nth-child(3) { animation-delay: 2s; }
-        .social-link:nth-child(4) { animation-delay: 3s; }
         
         .social-link:before {
             content: '';
@@ -896,7 +916,6 @@
             color: white;
             transform: translateY(-5px) rotate(10deg);
             box-shadow: 0 8px 16px rgba(74, 111, 165, 0.3);
-            animation: none;
         }
         
         /* Footer */
@@ -1000,13 +1019,13 @@
                 transform: translateY(0) translateX(0) rotate(0deg);
             }
             25% {
-                transform: translateY(-20px) translateX(10px) rotate(5deg);
+                transform: translateY(-15px) translateX(5px) rotate(2deg);
             }
             50% {
-                transform: translateY(-10px) translateX(-10px) rotate(-5deg);
+                transform: translateY(-8px) translateX(-5px) rotate(-1deg);
             }
             75% {
-                transform: translateY(-15px) translateX(5px) rotate(3deg);
+                transform: translateY(-12px) translateX(3px) rotate(1deg);
             }
         }
         
@@ -1476,7 +1495,7 @@
         </div>
     </section>
 
-    <!-- Portfolio Section with Enhanced Effects -->
+    <!-- Portfolio Section with Enhanced Effects - แก้ไขให้ลอยเบาๆ -->
     <section class="portfolio" id="portfolio">
         <div class="container">
             <h2 class="section-title">ผลงานของเรา</h2>
@@ -1764,11 +1783,6 @@
                 if (itemTop < window.innerHeight - itemVisible) {
                     setTimeout(() => {
                         item.classList.add('visible');
-                        
-                        // Add floating animation to each portfolio item
-                        const delay = index * 0.3;
-                        const duration = 8 + Math.random() * 4;
-                        item.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
                     }, index * 150);
                 }
             });
@@ -1905,21 +1919,13 @@
             }, 300);
         });
         
-        // Initialize on load with enhanced effects
+        // Initialize on load
         window.addEventListener('DOMContentLoaded', function() {
             animateOnScroll();
             
-            // Add random floating animation to each portfolio item
+            // Add subtle glow effect on hover
             const portfolioItems = document.querySelectorAll('.portfolio-item');
-            portfolioItems.forEach((item, index) => {
-                // Random delay and duration for each item
-                const delay = index * 0.5;
-                const duration = 8 + Math.random() * 4;
-                
-                // Apply floating animation
-                item.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
-                
-                // Add subtle glow effect on hover
+            portfolioItems.forEach((item) => {
                 item.addEventListener('mouseenter', function() {
                     this.style.filter = 'drop-shadow(0 10px 20px rgba(0,0,0,0.15))';
                 });
@@ -1927,38 +1933,6 @@
                 item.addEventListener('mouseleave', function() {
                     this.style.filter = 'none';
                 });
-            });
-            
-            // Add scroll-triggered animations for images
-            const portfolioImages = document.querySelectorAll('.portfolio-image');
-            portfolioImages.forEach((image, index) => {
-                // Add data attribute for animation tracking
-                image.setAttribute('data-animated', 'false');
-                
-                // Observer for scroll animations
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting && entry.target.getAttribute('data-animated') === 'false') {
-                            // Trigger animation when image comes into view
-                            entry.target.style.animation = `fadeUp 0.8s ease-out ${index * 0.1}s forwards`;
-                            entry.target.setAttribute('data-animated', 'true');
-                        }
-                    });
-                }, { threshold: 0.3 });
-                
-                observer.observe(image);
-            });
-        });
-        
-        // Add floating effect to hero buttons on hover
-        const heroButtons = document.querySelectorAll('.hero-buttons .btn');
-        heroButtons.forEach(button => {
-            button.addEventListener('mouseenter', function() {
-                this.style.animation = 'float 3s ease-in-out infinite';
-            });
-            
-            button.addEventListener('mouseleave', function() {
-                this.style.animation = '';
             });
         });
     </script>

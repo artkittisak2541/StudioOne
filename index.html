@@ -285,7 +285,7 @@
             width: 80px;
         }
         
-        /* Hero Section - Mobile First */
+        /* Hero Section - Mobile First with Enhanced Effects */
         .hero {
             padding: 120px 0 80px;
             background: linear-gradient(135deg, rgba(141, 169, 196, 0.2) 0%, rgba(247, 249, 252, 0.9) 100%);
@@ -313,6 +313,61 @@
             background-repeat: no-repeat;
             opacity: 0.5;
             display: none;
+        }
+        
+        /* Enhanced Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135715.png');
+            top: 15%;
+            left: 8%;
+            animation: floatRotate 15s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135753.png');
+            top: 65%;
+            right: 12%;
+            animation: floatRotate 18s ease-in-out infinite 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 50px;
+            height: 50px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135727.png');
+            bottom: 25%;
+            left: 18%;
+            animation: floatRotate 20s ease-in-out infinite 4s;
+        }
+        
+        .floating-element:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135694.png');
+            top: 40%;
+            right: 5%;
+            animation: floatRotate 16s ease-in-out infinite 1s;
         }
         
         .hero-container {
@@ -580,7 +635,7 @@
             font-size: 1rem;
         }
         
-        /* Portfolio Section with Advanced Scroll Effects */
+        /* Enhanced Portfolio Section with Advanced Scroll Effects */
         .portfolio {
             padding: 80px 0;
             background-color: #F0F4F8;
@@ -627,10 +682,12 @@
             object-fit: cover;
             transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             will-change: transform;
+            filter: brightness(0.95);
         }
         
         .portfolio-item:hover .portfolio-image {
             transform: scale(1.15);
+            filter: brightness(1.05);
         }
         
         .portfolio-overlay {
@@ -675,6 +732,31 @@
         
         .portfolio-item:hover .portfolio-overlay p {
             transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Enhanced Image Floating Effects */
+        .portfolio-image-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .portfolio-image-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(74, 111, 165, 0.1), rgba(141, 169, 196, 0.1));
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .portfolio-item:hover .portfolio-image-container::before {
             opacity: 1;
         }
         
@@ -786,7 +868,13 @@
             transition: var(--transition);
             position: relative;
             overflow: hidden;
+            animation: float 6s ease-in-out infinite;
         }
+        
+        .social-link:nth-child(1) { animation-delay: 0s; }
+        .social-link:nth-child(2) { animation-delay: 1s; }
+        .social-link:nth-child(3) { animation-delay: 2s; }
+        .social-link:nth-child(4) { animation-delay: 3s; }
         
         .social-link:before {
             content: '';
@@ -808,6 +896,7 @@
             color: white;
             transform: translateY(-5px) rotate(10deg);
             box-shadow: 0 8px 16px rgba(74, 111, 165, 0.3);
+            animation: none;
         }
         
         /* Footer */
@@ -896,13 +985,28 @@
             transform: translateY(0);
         }
         
-        /* Animations */
+        /* Enhanced Animations */
         @keyframes float {
             0%, 100% {
                 transform: translateY(0) rotate(0deg);
             }
             50% {
                 transform: translateY(-15px) rotate(5deg);
+            }
+        }
+        
+        @keyframes floatRotate {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-10px) translateX(-10px) rotate(-5deg);
+            }
+            75% {
+                transform: translateY(-15px) translateX(5px) rotate(3deg);
             }
         }
         
@@ -917,6 +1021,39 @@
             to {
                 opacity: 1;
                 transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInBottom {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
             }
         }
         
@@ -935,6 +1072,15 @@
             }
             50% {
                 box-shadow: 0 0 0 10px rgba(74, 111, 165, 0);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
             }
         }
         
@@ -1041,35 +1187,36 @@
                 display: none;
             }
             
-            .parallax-item {
+            .floating-elements .floating-element {
                 display: block;
             }
             
-            .parallax-item:nth-child(1) {
-                width: 120px;
-                height: 120px;
-                background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135715.png');
-                top: 10%;
-                left: 5%;
-                animation: float 8s ease-in-out infinite;
+            .floating-element:nth-child(1) {
+                width: 100px;
+                height: 100px;
+                top: 15%;
+                left: 8%;
             }
             
-            .parallax-item:nth-child(2) {
+            .floating-element:nth-child(2) {
                 width: 80px;
                 height: 80px;
-                background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135753.png');
-                top: 60%;
-                right: 10%;
-                animation: float 10s ease-in-out infinite 1s;
+                top: 65%;
+                right: 12%;
             }
             
-            .parallax-item:nth-child(3) {
+            .floating-element:nth-child(3) {
                 width: 60px;
                 height: 60px;
-                background-image: url('https://cdn-icons-png.flaticon.com/512/3135/3135727.png');
-                bottom: 20%;
-                left: 15%;
-                animation: float 12s ease-in-out infinite 2s;
+                bottom: 25%;
+                left: 18%;
+            }
+            
+            .floating-element:nth-child(4) {
+                width: 90px;
+                height: 90px;
+                top: 40%;
+                right: 5%;
             }
         }
         
@@ -1108,6 +1255,34 @@
             .footer-column {
                 width: calc(25% - 30px);
             }
+            
+            .floating-element:nth-child(1) {
+                width: 120px;
+                height: 120px;
+                top: 10%;
+                left: 5%;
+            }
+            
+            .floating-element:nth-child(2) {
+                width: 100px;
+                height: 100px;
+                top: 60%;
+                right: 10%;
+            }
+            
+            .floating-element:nth-child(3) {
+                width: 80px;
+                height: 80px;
+                bottom: 20%;
+                left: 15%;
+            }
+            
+            .floating-element:nth-child(4) {
+                width: 110px;
+                height: 110px;
+                top: 35%;
+                right: 8%;
+            }
         }
         
         /* Large Desktop Styles */
@@ -1118,6 +1293,34 @@
             
             .portfolio-grid {
                 grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .floating-element:nth-child(1) {
+                width: 150px;
+                height: 150px;
+                top: 10%;
+                left: 5%;
+            }
+            
+            .floating-element:nth-child(2) {
+                width: 120px;
+                height: 120px;
+                top: 60%;
+                right: 10%;
+            }
+            
+            .floating-element:nth-child(3) {
+                width: 100px;
+                height: 100px;
+                bottom: 20%;
+                left: 15%;
+            }
+            
+            .floating-element:nth-child(4) {
+                width: 130px;
+                height: 130px;
+                top: 35%;
+                right: 8%;
             }
         }
         
@@ -1140,6 +1343,10 @@
             .portfolio-item {
                 transform: none !important;
                 transition: none !important;
+            }
+            
+            .floating-elements, .floating-element {
+                display: none !important;
             }
         }
     </style>
@@ -1180,12 +1387,13 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Enhanced Floating Elements -->
     <section class="hero" id="home">
-        <div class="parallax-bg">
-            <div class="parallax-item"></div>
-            <div class="parallax-item"></div>
-            <div class="parallax-item"></div>
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
         </div>
         
         <div class="container hero-container">
@@ -1268,14 +1476,16 @@
         </div>
     </section>
 
-    <!-- Portfolio Section -->
+    <!-- Portfolio Section with Enhanced Effects -->
     <section class="portfolio" id="portfolio">
         <div class="container">
             <h2 class="section-title">ผลงานของเรา</h2>
             
             <div class="portfolio-grid">
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Logo Design Project" class="portfolio-image">
+                    <div class="portfolio-image-container">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Logo Design Project" class="portfolio-image">
+                    </div>
                     <div class="portfolio-overlay">
                         <h3>ออกแบบโลโก้แบรนด์อาหารสัตว์เลี้ยง</h3>
                         <p>สไตล์น่ารัก สื่อถึงความสนุกสนาน</p>
@@ -1283,7 +1493,9 @@
                 </div>
                 
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Website Design" class="portfolio-image">
+                    <div class="portfolio-image-container">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Website Design" class="portfolio-image">
+                    </div>
                     <div class="portfolio-overlay">
                         <h3>พัฒนาเว็บไซต์ร้านขนมออนไลน์</h3>
                         <p>UI/UX ที่ใช้งานง่าย สวยงาม</p>
@@ -1291,7 +1503,9 @@
                 </div>
                 
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1534237710431-e2fc698436d0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Character Design" class="portfolio-image">
+                    <div class="portfolio-image-container">
+                        <img src="https://images.unsplash.com/photo-1534237710431-e2fc698436d0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Character Design" class="portfolio-image">
+                    </div>
                     <div class="portfolio-overlay">
                         <h3>ออกแบบตัวละครสำหรับแอปเกม</h3>
                         <p>คาแรคเตอร์น่ารัก มีเอกลักษณ์</p>
@@ -1299,7 +1513,9 @@
                 </div>
                 
                 <div class="portfolio-item">
-                    <img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Packaging Design" class="portfolio-image">
+                    <div class="portfolio-image-container">
+                        <img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Packaging Design" class="portfolio-image">
+                    </div>
                     <div class="portfolio-overlay">
                         <h3>ออกแบบบรรจุภัณฑ์สินค้าเกษตร</h3>
                         <p>เรียบง่ายแต่ดึงดูดสายตา</p>
@@ -1548,6 +1764,11 @@
                 if (itemTop < window.innerHeight - itemVisible) {
                     setTimeout(() => {
                         item.classList.add('visible');
+                        
+                        // Add floating animation to each portfolio item
+                        const delay = index * 0.3;
+                        const duration = 8 + Math.random() * 4;
+                        item.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
                     }, index * 150);
                 }
             });
@@ -1618,31 +1839,45 @@
         window.addEventListener('scroll', animateOnScroll);
         window.addEventListener('load', animateOnScroll);
         
-        // Parallax effect for desktop
+        // Enhanced floating elements parallax effect
         window.addEventListener('scroll', function() {
             const scrolled = window.pageYOffset;
-            const parallaxItems = document.querySelectorAll('.parallax-item');
+            const floatingElements = document.querySelectorAll('.floating-element');
             
-            parallaxItems.forEach((item, index) => {
-                const speed = 0.3 + (index * 0.1);
+            floatingElements.forEach((element, index) => {
+                const speed = 0.1 + (index * 0.05);
                 const yPos = -(scrolled * speed);
-                item.style.transform = `translateY(${yPos}px)`;
+                const xPos = Math.sin(scrolled * 0.001 + index) * 10;
+                element.style.transform = `translateY(${yPos}px) translateX(${xPos}px)`;
             });
         });
         
-        // Touch-friendly hover effects for mobile
+        // Enhanced touch interactions for mobile
         document.querySelectorAll('.portfolio-item, .feature-card, .social-link').forEach(item => {
+            let touchStartTime;
             let touchTimer;
             
-            item.addEventListener('touchstart', function() {
+            item.addEventListener('touchstart', function(e) {
+                touchStartTime = Date.now();
                 touchTimer = setTimeout(() => {
                     this.classList.add('touch-active');
-                }, 100);
+                }, 300);
+                
+                // Prevent default to avoid scrolling when touching interactive elements
+                if (item.classList.contains('portfolio-item')) {
+                    e.preventDefault();
+                }
             });
             
-            item.addEventListener('touchend', function() {
+            item.addEventListener('touchend', function(e) {
                 clearTimeout(touchTimer);
                 this.classList.remove('touch-active');
+                
+                // If it was a quick tap, trigger click
+                const touchDuration = Date.now() - touchStartTime;
+                if (touchDuration < 300) {
+                    this.click();
+                }
             });
             
             item.addEventListener('touchmove', function() {
@@ -1670,9 +1905,61 @@
             }, 300);
         });
         
-        // Initialize on load
+        // Initialize on load with enhanced effects
         window.addEventListener('DOMContentLoaded', function() {
             animateOnScroll();
+            
+            // Add random floating animation to each portfolio item
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            portfolioItems.forEach((item, index) => {
+                // Random delay and duration for each item
+                const delay = index * 0.5;
+                const duration = 8 + Math.random() * 4;
+                
+                // Apply floating animation
+                item.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                
+                // Add subtle glow effect on hover
+                item.addEventListener('mouseenter', function() {
+                    this.style.filter = 'drop-shadow(0 10px 20px rgba(0,0,0,0.15))';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.filter = 'none';
+                });
+            });
+            
+            // Add scroll-triggered animations for images
+            const portfolioImages = document.querySelectorAll('.portfolio-image');
+            portfolioImages.forEach((image, index) => {
+                // Add data attribute for animation tracking
+                image.setAttribute('data-animated', 'false');
+                
+                // Observer for scroll animations
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && entry.target.getAttribute('data-animated') === 'false') {
+                            // Trigger animation when image comes into view
+                            entry.target.style.animation = `fadeUp 0.8s ease-out ${index * 0.1}s forwards`;
+                            entry.target.setAttribute('data-animated', 'true');
+                        }
+                    });
+                }, { threshold: 0.3 });
+                
+                observer.observe(image);
+            });
+        });
+        
+        // Add floating effect to hero buttons on hover
+        const heroButtons = document.querySelectorAll('.hero-buttons .btn');
+        heroButtons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.animation = 'float 3s ease-in-out infinite';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.animation = '';
+            });
         });
     </script>
 </body>
